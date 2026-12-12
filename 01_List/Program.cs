@@ -30,7 +30,7 @@ namespace _01_List
 
             List<int> numbers = new List<int>() { 1, 2, 3, 45 };
 
-            Console.WriteLine(numbers.Count + " - " + numbers.Capacity);
+            Console.WriteLine(numbers.Count + " - " + numbers.Capacity); // 4 - 16
 
             numbers.Add(6);         // add item to the end
             numbers.AddRange(new int[] { 7, 8, 9 });
@@ -41,6 +41,7 @@ namespace _01_List
 
             numbers[3] = 555;
             Console.WriteLine("Element[3]: " + numbers[3]);
+            Console.WriteLine("Last Element: " + numbers[numbers.Count - 1]);
 
             foreach (int i in numbers)
             {

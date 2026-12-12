@@ -8,7 +8,7 @@ namespace _03_Queue
         {
             Console.OutputEncoding = Encoding.UTF8;
 
-            // FIFO
+            // FIFO - first In, first Out
             Queue<int> numbers = new Queue<int>();
 
             numbers.Enqueue(3); // queue: 3
@@ -16,7 +16,7 @@ namespace _03_Queue
             numbers.Enqueue(8); // queue: 3, 5, 8
 
             // get and remove the first element
-            int queueElement = numbers.Dequeue(); // queue: 5, 8
+            int queueElement = numbers.Dequeue(); // 3
             Console.WriteLine(queueElement);
             Console.ReadKey();
 

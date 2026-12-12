@@ -9,35 +9,36 @@ namespace _02_Dictionary
             Console.OutputEncoding = Encoding.UTF8;
 
             // Dictionary: associative collection (Key + Value)
-            Dictionary<string, string> countries = new Dictionary<string, string>();
-
-            countries.Add("UA", "Ukraine");
-            countries.Add("GB", "Great Britain");
-            countries.Add("USA", "United States");
-            countries.Add("FR", "France");
-            countries.Add("CH", "China");
-            countries.Add("PL", "Poland");
-
-            countries["UA"] = "Glory to Ukraine";
-            
-            foreach (KeyValuePair<string, string> keyValue in countries)
+            Dictionary<int, string> countries = new Dictionary<int, string>
             {
-                Console.WriteLine(keyValue.Key + " - " + keyValue.Value);
+                { 38, "Ukraine" },
+                { 73, "Great Britain" },
+                { 12, "United States" },
+                { 9, "France" },
+                { 3, "China" },
+                { 766, "Poland" }
+            };
+
+            countries[38] = "Glory to Ukraine";
+            
+            foreach (KeyValuePair<int, string> pair in countries)
+            {
+                Console.WriteLine(pair.Key + " - " + pair.Value);
             }
             Console.ReadKey();
 
             // get item by key
-            string country = countries["USA"];
+            string country = countries[12];
             Console.WriteLine(country);
 
             // change the item
-            countries["USA"] = "America";
+            countries[12] = "America";
             // add the item if it's not exist
-            countries["IN"] = "India";
+            countries[77] = "India";
             // remove by key
-            countries.Remove("GB");
+            countries.Remove(73);
 
-            foreach (KeyValuePair<string, string> keyValue in countries)
+            foreach (KeyValuePair<int, string> keyValue in countries)
             {
                 Console.WriteLine(keyValue.Key + " - " + keyValue.Value);
             }
@@ -89,11 +90,6 @@ namespace _02_Dictionary
                 Console.WriteLine(p.Name);
             }
 
-            ////////adding
-            Dictionary<char, Person> people2 = new Dictionary<char, Person>();
-            people2.Add('b', new Person() { Name = "Bill" });
-            people2['a'] = new Person() { Name = "Alice" };
-
             /////////init
             Dictionary<string, string> countries2 = new Dictionary<string, string>
             {
@@ -117,15 +113,15 @@ namespace _02_Dictionary
                 Console.WriteLine("{0} - {1}", pair.Key, pair.Value);
 
             ///////////// with custom key
-            Dictionary<IdCard, string> staff = new Dictionary<IdCard, string>();
+            Dictionary<Passport, string> staff = new Dictionary<Passport, string>();
 
-            staff.Add(new IdCard() { SerialNumber = 123, Authority = "UA" }, "Vova");
+            staff.Add(new Passport() { SerialNumber = 123, Authority = "UA" }, "Vova");
 
-            if (staff.ContainsKey(new IdCard() { SerialNumber = 123, Authority = "UL" }))
+            if (staff.ContainsKey(new Passport() { SerialNumber = 123, Authority = "EN" }))
                 Console.WriteLine("Exists!");
             else Console.WriteLine("Not exists!");
 
-            staff[new IdCard() { SerialNumber = 123, Authority = "US" }] = "Vika";
+            staff[new Passport() { SerialNumber = 123, Authority = "US" }] = "Vika";
 
             foreach (var item in staff)
             {
@@ -134,7 +130,7 @@ namespace _02_Dictionary
         }
     }
 
-    class IdCard
+    class Passport
     {
         public long SerialNumber { get; set; }
         public string? Authority { get; set; }
@@ -142,8 +138,8 @@ namespace _02_Dictionary
         // ! override Equals and HashCode in pair
         public override bool Equals(object? obj)
         {
-            return obj is IdCard identity &&
-                   SerialNumber == identity.SerialNumber;
+            return obj is Passport identity &&
+                   this.SerialNumber == identity.SerialNumber;
         }
         
         public override int GetHashCode()
